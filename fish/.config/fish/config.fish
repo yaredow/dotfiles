@@ -23,6 +23,14 @@ if test -d "$BUN_INSTALL/bin"
     end
 end
 
+# Android SDK
+set -gx ANDROID_HOME "$HOME/Android/Sdk"
+for dir in "$ANDROID_HOME/emulator" "$ANDROID_HOME/platform-tools" "$ANDROID_HOME/cmdline-tools/latest/bin"
+    if test -d "$dir"; and not contains "$dir" $PATH
+        set -gx PATH "$dir" $PATH
+    end
+end
+
 # Shell Aliases
 alias ls="eza --color=always"
 alias l="eza"
@@ -49,9 +57,13 @@ alias cy="codex --approve-for-me"
 alias cx="printf '\\033[2J\\033[3J\\033[H' && claude --permission-mode auto"
 alias ytt="youtube-tui"
 alias dotfiles="git --git-dir=$HOME/.dotfiles/ --work-tree=$HOME"
-alias ase="nohup emulator -avd Pixel_8 > /dev/null 2>&1 &!"
 
 # Custom Functions
+function ase --description "Start the Pixel 8 Android emulator in the background"
+    nohup emulator -avd Pixel_8 $argv >/dev/null 2>&1 &
+    disown $last_pid
+end
+
 function fe --description "Open file with editor"
     set -l files (fd --type f --hidden --follow --exclude .git $argv | \
         fzf -m --preview 'bat --color=always --style=numbers {}' \

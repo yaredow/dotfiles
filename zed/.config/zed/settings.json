@@ -20,7 +20,7 @@
   "agent_servers": {
     "antigravity-acp": {
       "default_config_options": {
-        "mode": "auto_edit"
+        "model": "gemini-4-hydrogen"
       },
       "type": "registry"
     },
@@ -28,7 +28,7 @@
       "default_config_options": {
         "effort": "high",
         "mode": "build",
-        "model": "opencode/deepseek-v4-flash-free"
+        "model": "opencode/deepseek-v4.1-flash-free"
       },
       "type": "registry"
     },
